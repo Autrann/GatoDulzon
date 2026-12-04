@@ -9,6 +9,7 @@ interface CreationCardProps {
   index: number
   isPriority?: boolean
   mascotAnchorId?: string
+  mascotDialogue?: string
   onSelectCreation: (creation: Creation) => void
 }
 
@@ -25,6 +26,7 @@ export function CreationCard({
   index,
   isPriority = false,
   mascotAnchorId,
+  mascotDialogue,
   onSelectCreation,
 }: CreationCardProps) {
   const isFeatured = creation.featured
@@ -54,6 +56,7 @@ export function CreationCard({
         <MascotAnchor
           id={mascotAnchorId}
           pose="asomado"
+          dialogue={mascotDialogue}
           observeRef={cardRef}
           sizeClassName="h-16 w-auto sm:h-20"
           className="pointer-events-none absolute -top-14 right-5 z-20 sm:-top-[70px] sm:right-6"

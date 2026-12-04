@@ -64,6 +64,12 @@ export function LookbookGallery({
                 ? creation.featured && index % 2 === 0
                 : index % 4 === 0
 
+              const mascotDialogue = isStrategicHost
+                ? index === 0
+                  ? `¡Mira este de ${creation.variationTag}! 🍰`
+                  : 'Toca para ver qué lleva ✨'
+                : undefined
+
               return (
                 <CreationCard
                   key={creation.id}
@@ -73,6 +79,7 @@ export function LookbookGallery({
                   mascotAnchorId={
                     isStrategicHost ? `card-${creation.id}` : undefined
                   }
+                  mascotDialogue={mascotDialogue}
                   onSelectCreation={onSelectCreation}
                 />
               )

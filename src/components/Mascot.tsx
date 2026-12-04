@@ -12,6 +12,8 @@ export type MascotPose =
 interface MascotProps {
   pose: MascotPose
   interactive?: boolean
+  suppressBubble?: boolean
+  onHappyPhraseChange?: (phrase: string | null) => void
   sizeClassName?: string
   className?: string
   alt?: string
@@ -48,6 +50,8 @@ const EASTER_EGG_DURATION_MS = 1400
 export function Mascot({
   pose,
   interactive = false,
+  suppressBubble = false,
+  onHappyPhraseChange,
   sizeClassName = 'size-28',
   className = '',
   alt,
@@ -60,6 +64,7 @@ export function Mascot({
     Partial<Record<MascotPose, number>>
   >({})
   const timerRef = useRef<number | null>(null)
+  const phraseIndexRef = useRef(0)
 
   useEffect(() => {
     return () => {
@@ -89,12 +94,17 @@ export function Mascot({
       window.clearTimeout(timerRef.current)
     }
 
+    const nextIndex = (phraseIndexRef.current + 1) % EASTER_EGG_PHRASES.length
+    phraseIndexRef.current = nextIndex
+
     setIsHappy(true)
     setTapCount((prev) => prev + 1)
-    setPhraseIndex((prev) => (prev + 1) % EASTER_EGG_PHRASES.length)
+    setPhraseIndex(nextIndex)
+    onHappyPhraseChange?.(EASTER_EGG_PHRASES[nextIndex])
 
     timerRef.current = window.setTimeout(() => {
       setIsHappy(false)
+      onHappyPhraseChange?.(null)
       timerRef.current = null
     }, EASTER_EGG_DURATION_MS)
   }
@@ -133,26 +143,28 @@ export function Mascot({
 
   return (
     <div className={`relative inline-flex items-center justify-center ${className}`}>
-      <AnimatePresence>
-        {isHappy && (
-          <motion.div
-            key={`bubble-${tapCount}`}
-            initial={{ opacity: 0, y: 8, scale: 0.85, rotate: -4 }}
-            animate={{ opacity: 1, y: 0, scale: 1, rotate: -2 }}
-            exit={{ opacity: 0, y: -6, scale: 0.9 }}
-            transition={{ type: 'spring', stiffness: 460, damping: 24 }}
-            role="status"
-            aria-live="polite"
-            className="pointer-events-none absolute -top-11 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-full border border-chocolate bg-vanilla px-3 py-1 text-xs font-bold text-chocolate shadow-[2px_2px_0_0_#2A1610]"
-          >
-            {EASTER_EGG_PHRASES[phraseIndex]}
-            <span
-              aria-hidden="true"
-              className="absolute -bottom-1.5 left-1/2 size-2.5 -translate-x-1/2 rotate-45 border-r border-b border-chocolate bg-vanilla"
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {!suppressBubble && (
+        <AnimatePresence>
+          {isHappy && (
+            <motion.div
+              key={`bubble-${tapCount}`}
+              initial={{ opacity: 0, y: 8, scale: 0.85, rotate: -4 }}
+              animate={{ opacity: 1, y: 0, scale: 1, rotate: -2 }}
+              exit={{ opacity: 0, y: -6, scale: 0.9 }}
+              transition={{ type: 'spring', stiffness: 460, damping: 24 }}
+              role="status"
+              aria-live="polite"
+              className="pointer-events-none absolute -top-11 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-full border border-chocolate bg-vanilla px-3 py-1 text-xs font-bold text-chocolate shadow-[2px_2px_0_0_#2A1610]"
+            >
+              {EASTER_EGG_PHRASES[phraseIndex]}
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-1.5 left-1/2 size-2.5 -translate-x-1/2 rotate-45 border-r border-b border-chocolate bg-vanilla"
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      )}
 
       <motion.button
         type="button"
