@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
-import { useRef } from 'react'
+import { ArrowUpRight, CakeSlice, Images } from 'lucide-react'
+import { useRef, useState } from 'react'
 import type { Creation } from '../data/catalog'
 import { MascotAnchor } from './MascotAnchor'
 
@@ -15,7 +15,11 @@ interface CreationCardProps {
 
 function getStickerTone(tag: string): string {
   const normalized = tag.trim().toLowerCase()
-  if (normalized === 'personajes' || normalized === 'edición especial') {
+  if (
+    normalized === 'personajes' ||
+    normalized === 'edición especial' ||
+    normalized === 'floral'
+  ) {
     return 'bg-rose text-chocolate'
   }
   return 'bg-vanilla text-chocolate'
@@ -32,6 +36,10 @@ export function CreationCard({
   const isFeatured = creation.featured
   const stickerTone = getStickerTone(creation.variationTag)
   const cardRef = useRef<HTMLElement | null>(null)
+  const [imageFailed, setImageFailed] = useState(false)
+
+  const coverImage = creation.images[0]
+  const photoCount = creation.images.length
 
   return (
     <motion.article
@@ -43,7 +51,7 @@ export function CreationCard({
       viewport={{ once: true, amount: 0.15 }}
       transition={{
         duration: 0.3,
-        delay: Math.min(index * 0.05, 0.18),
+        delay: Math.min(index * 0.04, 0.16),
         ease: [0.22, 1, 0.36, 1],
       }}
       className={
@@ -77,14 +85,24 @@ export function CreationCard({
               isFeatured ? 'h-48 sm:h-56 md:h-60' : 'aspect-[5/4]'
             }`}
           >
-            <img
-              src={creation.imageUrl}
-              alt={creation.imageAlt}
-              fetchPriority={isPriority ? 'high' : undefined}
-              loading={isPriority ? undefined : 'lazy'}
-              decoding="async"
-              className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-            />
+            {coverImage && !imageFailed ? (
+              <img
+                src={coverImage}
+                alt={creation.imageAlt}
+                fetchPriority={isPriority ? 'high' : undefined}
+                loading={isPriority ? undefined : 'lazy'}
+                decoding="async"
+                onError={() => setImageFailed(true)}
+                className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+              />
+            ) : (
+              <div className="flex size-full flex-col items-center justify-center gap-1.5 bg-gradient-to-br from-butter via-rose/20 to-vanilla/30 p-3 text-chocolate/55">
+                <CakeSlice className="size-8" aria-hidden="true" />
+                <span className="font-display text-xs font-semibold">
+                  Foto muy pronto
+                </span>
+              </div>
+            )}
 
             <motion.span
               initial={{ rotate: -8, scale: 0.85 }}
@@ -95,6 +113,16 @@ export function CreationCard({
             >
               {creation.variationTag}
             </motion.span>
+
+            {photoCount > 1 && (
+              <span
+                aria-label={`${photoCount} fotos disponibles`}
+                className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full border border-chocolate/20 bg-butter/92 px-2 py-0.5 text-[0.68rem] font-bold text-chocolate shadow-xs backdrop-blur-xs"
+              >
+                <Images className="size-3" aria-hidden="true" />
+                <span>{photoCount}</span>
+              </span>
+            )}
           </div>
 
           <div className="flex flex-col gap-1 px-1.5 pt-2.5 pb-1 sm:px-2 sm:pt-3">
