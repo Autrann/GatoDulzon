@@ -13,7 +13,6 @@ export function Hero({ brand, onExploreClick }: HeroProps) {
       className="mx-auto w-full max-w-lg px-4 pt-2 pb-6 sm:px-6 md:max-w-4xl md:pb-8"
     >
       <div className="relative overflow-hidden rounded-3xl border border-chocolate/12 bg-rose/30 px-6 py-7 shadow-editorial sm:px-8 sm:py-9 md:grid md:grid-cols-[1.35fr_0.85fr] md:items-center md:gap-8 md:px-10 md:py-11">
-        {/* Decoración sutil editorial */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-12 -right-12 size-44 rounded-full bg-vanilla/35 blur-2xl"
@@ -56,7 +55,6 @@ export function Hero({ brand, onExploreClick }: HeroProps) {
           </div>
         </div>
 
-        {/* Espacio reservado limpio para la mascota (Fase 4) */}
         <div
           id="mascot-slot"
           data-mascot-slot="hero"

@@ -51,14 +51,17 @@ function App() {
     galleryEl?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  // Preparado para conectar con el Bottom Sheet en Fase 3
   const handleSelectCreation = (creation: Creation) => {
     setSelectedCreation(creation)
   }
 
   return (
     <MotionConfig reducedMotion="user">
-      <div id="top" className="flex min-h-svh flex-col bg-butter text-chocolate">
+      {/* overflow-x-clip prevents horizontal bleed without breaking descendant position:sticky */}
+      <div
+        id="top"
+        className="flex min-h-svh flex-col overflow-x-clip bg-butter text-chocolate"
+      >
         <Header brand={brandConfig} />
 
         <main className="flex-1">

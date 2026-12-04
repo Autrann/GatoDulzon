@@ -47,6 +47,7 @@ export function LookbookGallery({
               <CreationCard
                 key={creation.id}
                 creation={creation}
+                index={index}
                 isPriority={index === 0}
                 onSelectCreation={onSelectCreation}
               />

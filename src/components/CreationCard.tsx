@@ -4,6 +4,7 @@ import type { Creation } from '../data/catalog'
 
 interface CreationCardProps {
   creation: Creation
+  index: number
   isPriority?: boolean
   onSelectCreation: (creation: Creation) => void
 }
@@ -18,6 +19,7 @@ function getStickerTone(tag: string): string {
 
 export function CreationCard({
   creation,
+  index,
   isPriority = false,
   onSelectCreation,
 }: CreationCardProps) {
@@ -27,23 +29,29 @@ export function CreationCard({
   return (
     <motion.article
       layout
-      initial={{ opacity: 0, y: 14, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
+      initial={{ opacity: 0, y: 18, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        duration: 0.32,
+        delay: Math.min(index * 0.05, 0.2),
+        ease: [0.22, 1, 0.36, 1],
+      }}
       className={
         isFeatured
           ? 'col-span-2 aspect-[4/5] md:col-span-2 md:aspect-[4/3]'
           : 'col-span-1 aspect-square'
       }
     >
-      <button
+      <motion.button
         type="button"
+        whileTap={{ scale: 0.97 }}
+        transition={{ type: 'spring', stiffness: 520, damping: 30 }}
         onClick={() => onSelectCreation(creation)}
         aria-label={`Ver detalles de ${creation.name}`}
         className="group relative flex size-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border border-chocolate/12 bg-chocolate/5 text-start shadow-editorial transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-chocolate"
       >
-        {/* Foto protagonista */}
         <img
           src={creation.imageUrl}
           alt={creation.imageAlt}
@@ -53,13 +61,11 @@ export function CreationCard({
           className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
 
-        {/* Gradiente editorial inferior para contraste de lectura */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-chocolate/85 via-chocolate/28 to-transparent"
         />
 
-        {/* Badge estilo calcomanía (sticker) */}
         <div className="relative z-10 p-3 sm:p-4">
           <span
             className={`inline-block -rotate-2 rounded-full border border-chocolate/80 px-2.5 py-0.5 text-[0.7rem] font-bold tracking-wide shadow-[2px_2px_0_0_#2A1610] sm:px-3 sm:py-1 sm:text-xs ${stickerTone}`}
@@ -68,7 +74,6 @@ export function CreationCard({
           </span>
         </div>
 
-        {/* Pie editorial de la tarjeta */}
         <div className="relative z-10 flex flex-col gap-1.5 p-3.5 sm:p-5">
           <h3
             className={`font-display font-extrabold text-butter drop-shadow-[0_1px_10px_rgba(42,22,16,0.45)] ${
@@ -88,7 +93,7 @@ export function CreationCard({
             />
           </span>
         </div>
-      </button>
+      </motion.button>
     </motion.article>
   )
 }

@@ -1,4 +1,6 @@
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
+import { CakeSlice, Cherry, Cookie, Sparkles, type LucideIcon } from 'lucide-react'
+import { useState } from 'react'
 import type { Category, CategoryId } from '../data/catalog'
 
 export type FilterValue = 'all' | CategoryId
@@ -10,12 +12,43 @@ interface CategoryFilterBarProps {
   counts: Record<FilterValue, number>
 }
 
+interface SprinkleParticle {
+  id: string
+  x: number
+  y: number
+  rotate: number
+  color: string
+  shape: 'star' | 'pill'
+}
+
+const CATEGORY_ICONS: Record<FilterValue, LucideIcon> = {
+  all: Sparkles,
+  pasteles: CakeSlice,
+  panquecitos: Cookie,
+  gelatinas: Cherry,
+}
+
+const SPRINKLES: SprinkleParticle[] = [
+  { id: 'tl', x: -16, y: -14, rotate: -28, color: '#FFE066', shape: 'star' },
+  { id: 'tr', x: 16, y: -13, rotate: 24, color: '#FFB3C6', shape: 'pill' },
+  { id: 'bl', x: -14, y: 12, rotate: -18, color: '#FFB3C6', shape: 'pill' },
+  { id: 'br', x: 15, y: 13, rotate: 32, color: '#FFE066', shape: 'star' },
+]
+
+// Jelly spring tuned for a playful overshoot without lingering oscillation
+const JELLY_SPRING = {
+  type: 'spring' as const,
+  stiffness: 420,
+  damping: 24,
+}
+
 export function CategoryFilterBar({
   categories,
   activeCategory,
   onChange,
   counts,
 }: CategoryFilterBarProps) {
+  const [burstKey, setBurstKey] = useState(0)
   const orderedCategories = [...categories].sort((a, b) => a.order - b.order)
 
   const options: Array<{ id: FilterValue; label: string }> = [
@@ -26,43 +59,110 @@ export function CategoryFilterBar({
     })),
   ]
 
+  const handleSelect = (id: FilterValue) => {
+    setBurstKey((prev) => prev + 1)
+    onChange(id)
+  }
+
   return (
-    <div className="sticky top-0 z-20 border-y border-chocolate/10 bg-butter/90 backdrop-blur-md">
+    <div className="sticky top-3 z-30 mx-auto w-fit max-w-[calc(100%-1.5rem)] py-1">
       <nav
         aria-label="Filtrar creaciones por categoría"
-        className="mx-auto w-full max-w-lg px-4 py-3 sm:px-6 md:max-w-4xl"
+        className="rounded-full border border-chocolate/15 bg-butter/90 p-1.5 shadow-[0_14px_32px_-12px_rgba(42,22,16,0.28)] backdrop-blur-md"
       >
-        <div className="no-scrollbar flex items-center gap-2 overflow-x-auto py-0.5">
+        <div className="no-scrollbar flex items-center gap-1 overflow-x-auto rounded-full">
           {options.map((option) => {
             const isActive = activeCategory === option.id
+            const Icon = CATEGORY_ICONS[option.id]
 
             return (
               <button
                 key={option.id}
                 type="button"
                 aria-pressed={isActive}
-                onClick={() => onChange(option.id)}
-                className={`relative inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chocolate ${
+                onClick={() => handleSelect(option.id)}
+                className={`relative inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chocolate ${
                   isActive
-                    ? 'text-butter'
-                    : 'border border-chocolate/12 bg-white/75 text-chocolate/80 hover:border-chocolate/25 hover:bg-rose/25 hover:text-chocolate'
+                    ? 'text-chocolate'
+                    : 'text-chocolate/75 hover:bg-rose/20 hover:text-chocolate'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="active-category-pill"
-                    transition={{
-                      type: 'spring',
-                      stiffness: 420,
-                      damping: 32,
-                    }}
-                    className="absolute inset-0 rounded-full bg-chocolate"
+                    transition={JELLY_SPRING}
+                    className="absolute inset-0 rounded-full border border-chocolate bg-rose shadow-[0_2px_0_0_rgba(42,22,16,0.85)]"
                   />
                 )}
-                <span className="relative z-10">{option.label}</span>
+
+                <AnimatePresence>
+                  {isActive && burstKey > 0 && (
+                    <span
+                      key={`burst-${option.id}-${burstKey}`}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
+                    >
+                      {SPRINKLES.map((particle) => (
+                        <motion.svg
+                          key={particle.id}
+                          viewBox="0 0 12 12"
+                          initial={{ opacity: 0, scale: 0.35, x: 0, y: 0, rotate: 0 }}
+                          animate={{
+                            opacity: [0, 1, 0],
+                            scale: [0.4, 1.1, 0.7],
+                            x: particle.x,
+                            y: particle.y,
+                            rotate: particle.rotate,
+                          }}
+                          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                          className="absolute size-2.5"
+                        >
+                          {particle.shape === 'star' ? (
+                            <path
+                              d="M6 0.8L7.3 4.7L11.2 6L7.3 7.3L6 11.2L4.7 7.3L0.8 6L4.7 4.7Z"
+                              fill={particle.color}
+                              stroke="#2A1610"
+                              strokeWidth="0.9"
+                            />
+                          ) : (
+                            <rect
+                              x="2"
+                              y="4.2"
+                              width="8"
+                              height="3.6"
+                              rx="1.8"
+                              fill={particle.color}
+                              stroke="#2A1610"
+                              strokeWidth="0.9"
+                            />
+                          )}
+                        </motion.svg>
+                      ))}
+                    </span>
+                  )}
+                </AnimatePresence>
+
+                <motion.span
+                  key={isActive ? `icon-${option.id}-${burstKey}` : `icon-${option.id}`}
+                  initial={isActive && burstKey > 0 ? { scale: 0.75, rotate: -12 } : false}
+                  animate={
+                    isActive && burstKey > 0
+                      ? { scale: [0.75, 1.28, 0.94, 1], rotate: [-12, 10, -4, 0] }
+                      : { scale: 1, rotate: 0 }
+                  }
+                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative z-10 inline-flex shrink-0 items-center"
+                >
+                  <Icon className="size-3.5" aria-hidden="true" />
+                </motion.span>
+
+                <span className="relative z-10 shrink-0">{option.label}</span>
+
                 <span
-                  className={`relative z-10 text-[0.72rem] font-bold ${
-                    isActive ? 'text-vanilla' : 'text-chocolate/50'
+                  className={`relative z-10 shrink-0 rounded-full px-1.5 py-0.5 text-[0.7rem] leading-none font-bold ${
+                    isActive
+                      ? 'bg-butter/85 text-chocolate'
+                      : 'bg-chocolate/8 text-chocolate/60'
                   }`}
                 >
                   {counts[option.id]}
