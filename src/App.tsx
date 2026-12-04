@@ -10,13 +10,13 @@ import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { LookbookGallery } from './components/LookbookGallery'
-import { MascotScrollJumper } from './components/MascotScrollJumper'
 import {
   brandConfig,
   categories,
   creations,
   type Creation,
 } from './data/catalog'
+import { RoamingMascotProvider } from './components/MascotAnchor'
 
 function App() {
   const [activeCategory, setActiveCategory] = useState<FilterValue>('all')
@@ -58,44 +58,44 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* overflow-x-clip prevents horizontal bleed without breaking descendant position:sticky */}
-      <div
-        id="top"
-        className="flex min-h-svh flex-col overflow-x-clip text-chocolate"
-      >
-        <Header brand={brandConfig} />
+      <RoamingMascotProvider>
+        {/* overflow-x-clip prevents horizontal bleed without breaking descendant position:sticky */}
+        <div
+          id="top"
+          className="flex min-h-svh flex-col overflow-x-clip text-chocolate"
+        >
+          <Header brand={brandConfig} />
 
-        <main className="flex-1">
-          <Hero brand={brandConfig} onExploreClick={handleExploreClick} />
+          <main className="flex-1">
+            <Hero brand={brandConfig} onExploreClick={handleExploreClick} />
 
-          <MascotScrollJumper />
+            <div className="relative">
+              <CategoryFilterBar
+                categories={categories}
+                activeCategory={activeCategory}
+                onChange={setActiveCategory}
+                counts={categoryCounts}
+              />
 
-          <div className="relative">
-            <CategoryFilterBar
-              categories={categories}
-              activeCategory={activeCategory}
-              onChange={setActiveCategory}
-              counts={categoryCounts}
-            />
+              <LookbookGallery
+                creations={filteredCreations}
+                activeCategoryInfo={activeCategoryInfo}
+                onSelectCreation={setSelectedCreation}
+              />
+            </div>
+          </main>
 
-            <LookbookGallery
-              creations={filteredCreations}
-              activeCategoryInfo={activeCategoryInfo}
-              onSelectCreation={setSelectedCreation}
-            />
-          </div>
-        </main>
+          <Footer brand={brandConfig} />
 
-        <Footer brand={brandConfig} />
+          <FloatingWhatsAppButton brand={brandConfig} />
 
-        <FloatingWhatsAppButton brand={brandConfig} />
-
-        <CreationSheet
-          creation={selectedCreation}
-          brand={brandConfig}
-          onClose={() => setSelectedCreation(null)}
-        />
-      </div>
+          <CreationSheet
+            creation={selectedCreation}
+            brand={brandConfig}
+            onClose={() => setSelectedCreation(null)}
+          />
+        </div>
+      </RoamingMascotProvider>
     </MotionConfig>
   )
 }

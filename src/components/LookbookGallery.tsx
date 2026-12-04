@@ -58,15 +58,25 @@ export function LookbookGallery({
       {creations.length > 0 ? (
         <div className="grid grid-cols-2 items-start gap-3.5 md:grid-flow-dense md:grid-cols-3 md:gap-5">
           <AnimatePresence mode="popLayout">
-            {creations.map((creation, index) => (
-              <CreationCard
-                key={creation.id}
-                creation={creation}
-                index={index}
-                isPriority={index === 0}
-                onSelectCreation={onSelectCreation}
-              />
-            ))}
+            {creations.map((creation, index) => {
+              const hasFeatured = creations.some((item) => item.featured)
+              const isStrategicHost = hasFeatured
+                ? creation.featured && index % 2 === 0
+                : index % 4 === 0
+
+              return (
+                <CreationCard
+                  key={creation.id}
+                  creation={creation}
+                  index={index}
+                  isPriority={index === 0}
+                  mascotAnchorId={
+                    isStrategicHost ? `card-${creation.id}` : undefined
+                  }
+                  onSelectCreation={onSelectCreation}
+                />
+              )
+            })}
           </AnimatePresence>
         </div>
       ) : (

@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { CakeSlice, Cherry, Cookie, Sparkles, type LucideIcon } from 'lucide-react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { Category, CategoryId } from '../data/catalog'
+import { MascotAnchor } from './MascotAnchor'
 
 export type FilterValue = 'all' | CategoryId
 
@@ -49,6 +50,7 @@ export function CategoryFilterBar({
   counts,
 }: CategoryFilterBarProps) {
   const [burstKey, setBurstKey] = useState(0)
+  const dockRef = useRef<HTMLDivElement | null>(null)
   const orderedCategories = [...categories].sort((a, b) => a.order - b.order)
 
   const options: Array<{ id: FilterValue; label: string }> = [
@@ -65,11 +67,23 @@ export function CategoryFilterBar({
   }
 
   return (
-    <div className="pointer-events-none sticky top-3 z-30 mx-auto my-2 w-full max-w-[calc(100%-1.5rem)] md:max-w-4xl">
-      <nav
-        aria-label="Filtrar creaciones por categoría"
-        className="pointer-events-auto mx-auto w-fit max-w-full rounded-full border border-chocolate/15 bg-butter/90 p-1.5 shadow-[0_14px_32px_-12px_rgba(42,22,16,0.28)] backdrop-blur-md"
-      >
+    <div
+      ref={dockRef}
+      className="pointer-events-none sticky top-3 z-30 mx-auto my-2 w-full max-w-[calc(100%-1.5rem)] md:max-w-4xl"
+    >
+      <div className="relative mx-auto w-fit max-w-full">
+        <MascotAnchor
+          id="filter-dock"
+          pose="asomado"
+          observeRef={dockRef}
+          sizeClassName="h-11 w-auto sm:h-12"
+          className="pointer-events-none absolute -top-9 right-3 z-20 sm:-top-10 sm:right-4"
+        />
+
+        <nav
+          aria-label="Filtrar creaciones por categoría"
+          className="pointer-events-auto relative z-10 w-fit max-w-full rounded-full border border-chocolate/15 bg-butter/90 p-1.5 shadow-[0_14px_32px_-12px_rgba(42,22,16,0.28)] backdrop-blur-md"
+        >
         <div className="no-scrollbar flex items-center gap-1 overflow-x-auto rounded-full">
           {options.map((option) => {
             const isActive = activeCategory === option.id
@@ -171,7 +185,8 @@ export function CategoryFilterBar({
             )
           })}
         </div>
-      </nav>
+        </nav>
+      </div>
     </div>
   )
 }

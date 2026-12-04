@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion'
 import { ArrowDown, Sparkles } from 'lucide-react'
+import { useRef } from 'react'
 import type { BrandConfig } from '../data/catalog'
 import { CuteSparkle } from './CuteDecorations'
-import { Mascot } from './Mascot'
+import { MascotAnchor } from './MascotAnchor'
 
 interface HeroProps {
   brand: BrandConfig
@@ -10,8 +11,11 @@ interface HeroProps {
 }
 
 export function Hero({ brand, onExploreClick }: HeroProps) {
+  const heroRef = useRef<HTMLElement | null>(null)
+
   return (
     <section
+      ref={heroRef}
       aria-labelledby="hero-heading"
       className="mx-auto w-full max-w-lg px-4 pt-1 pb-3 sm:px-6 md:max-w-4xl md:pb-5"
     >
@@ -76,32 +80,19 @@ export function Hero({ brand, onExploreClick }: HeroProps) {
           data-mascot-slot="hero"
           className="relative z-10 mt-5 grid grid-cols-[auto_1fr] items-center gap-3 md:mt-0 md:flex md:flex-col-reverse md:items-center md:gap-3.5"
         >
-          <div className="relative flex items-center justify-center pt-5 md:pt-2">
+          <div className="relative flex size-24 items-center justify-center sm:size-32 md:size-36">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute size-24 rounded-full bg-butter/85 blur-lg sm:size-32"
             />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.82, y: 14 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-            >
-              <motion.div
-                animate={{ y: [0, -5, 0] }}
-                transition={{
-                  duration: 3.4,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }}
-              >
-                <Mascot
-                  pose="saludo"
-                  interactive
-                  priority
-                  sizeClassName="size-24 sm:size-32 md:size-36"
-                />
-              </motion.div>
-            </motion.div>
+            <MascotAnchor
+              id="hero"
+              pose="saludo"
+              priority
+              floatIdle
+              observeRef={heroRef}
+              sizeClassName="size-24 sm:size-32 md:size-36"
+            />
           </div>
 
           <motion.div

@@ -1,12 +1,14 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
+import { useRef } from 'react'
 import type { Creation } from '../data/catalog'
-import { Mascot } from './Mascot'
+import { MascotAnchor } from './MascotAnchor'
 
 interface CreationCardProps {
   creation: Creation
   index: number
   isPriority?: boolean
+  mascotAnchorId?: string
   onSelectCreation: (creation: Creation) => void
 }
 
@@ -22,13 +24,16 @@ export function CreationCard({
   creation,
   index,
   isPriority = false,
+  mascotAnchorId,
   onSelectCreation,
 }: CreationCardProps) {
   const isFeatured = creation.featured
   const stickerTone = getStickerTone(creation.variationTag)
+  const cardRef = useRef<HTMLElement | null>(null)
 
   return (
     <motion.article
+      ref={cardRef}
       layout
       initial={{ opacity: 0, y: 16, scale: 0.98 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -41,26 +46,18 @@ export function CreationCard({
       }}
       className={
         isFeatured
-          ? 'relative col-span-2 mt-11 overflow-visible sm:mt-13 md:col-span-2'
-          : 'relative col-span-1 overflow-visible'
+          ? `relative col-span-2 overflow-visible md:col-span-2 ${mascotAnchorId ? 'mt-11 sm:mt-13' : ''}`
+          : `relative col-span-1 overflow-visible ${mascotAnchorId ? 'mt-11 sm:mt-13' : ''}`
       }
     >
-      {isFeatured && (
-        <motion.div
-          aria-hidden="true"
-          initial={{ y: 20, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{
-            type: 'spring',
-            stiffness: 340,
-            damping: 22,
-            delay: 0.1,
-          }}
+      {mascotAnchorId && (
+        <MascotAnchor
+          id={mascotAnchorId}
+          pose="asomado"
+          observeRef={cardRef}
+          sizeClassName="h-16 w-auto sm:h-20"
           className="pointer-events-none absolute -top-14 right-5 z-20 sm:-top-[70px] sm:right-6"
-        >
-          <Mascot pose="asomado" sizeClassName="h-16 w-auto sm:h-20" />
-        </motion.div>
+        />
       )}
 
       <motion.button
@@ -74,9 +71,7 @@ export function CreationCard({
         <div className="flex w-full flex-col rounded-[1.25rem] border border-dashed border-rose/45 p-1.5 sm:p-2">
           <div
             className={`relative w-full overflow-hidden rounded-2xl bg-butter ${
-              isFeatured
-                ? 'h-48 sm:h-56 md:h-60'
-                : 'aspect-[5/4]'
+              isFeatured ? 'h-48 sm:h-56 md:h-60' : 'aspect-[5/4]'
             }`}
           >
             <img
