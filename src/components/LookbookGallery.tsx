@@ -1,5 +1,7 @@
 import { AnimatePresence } from 'framer-motion'
+import { useEffect } from 'react'
 import type { Category, Creation } from '../data/catalog'
+import { useRoamingMascot } from '../hooks/useRoamingMascot'
 import { CreationCard } from './CreationCard'
 import { CuteSparkle } from './CuteDecorations'
 
@@ -14,6 +16,16 @@ export function LookbookGallery({
   activeCategoryInfo,
   onSelectCreation,
 }: LookbookGalleryProps) {
+  const { refreshAnchors } = useRoamingMascot()
+  const filterKey = activeCategoryInfo?.id ?? 'all'
+
+  useEffect(() => {
+    const rafId = window.requestAnimationFrame(() => {
+      refreshAnchors()
+    })
+    return () => window.cancelAnimationFrame(rafId)
+  }, [filterKey, creations.length, refreshAnchors])
+
   return (
     <section
       id="lookbook"
@@ -59,15 +71,12 @@ export function LookbookGallery({
         <div className="grid grid-cols-2 items-start gap-3.5 md:grid-flow-dense md:grid-cols-3 md:gap-5">
           <AnimatePresence mode="popLayout">
             {creations.map((creation, index) => {
-              const hasFeatured = creations.some((item) => item.featured)
-              const isStrategicHost = hasFeatured
-                ? creation.featured && index % 2 === 0
-                : index % 4 === 0
+              const isStrategicHost = index % 3 === 0
 
               const mascotDialogue = isStrategicHost
-                ? index === 0
-                  ? `¡Mira este de ${creation.variationTag}! 🍰`
-                  : 'Toca para ver qué lleva ✨'
+                ? index % 6 === 3
+                  ? 'Toca para ver qué lleva ✨'
+                  : `¡Mira este de ${creation.variationTag}! 🍰`
                 : undefined
 
               return (

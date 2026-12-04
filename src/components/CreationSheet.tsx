@@ -9,11 +9,7 @@ import {
 } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { BrandConfig, Creation } from '../data/catalog'
-import {
-  buildCreationWhatsAppUrl,
-  SERVING_OPTIONS,
-  type ServingOption,
-} from '../utils/whatsapp'
+import { buildCreationWhatsAppUrl } from '../utils/whatsapp'
 import { Mascot } from './Mascot'
 
 interface CreationSheetProps {
@@ -231,16 +227,6 @@ export function CreationSheet({
   brand,
   onClose,
 }: CreationSheetProps) {
-  const [selection, setSelection] = useState<{
-    creationId: string
-    servings: ServingOption
-  } | null>(null)
-
-  const selectedServings =
-    creation && selection?.creationId === creation.id
-      ? selection.servings
-      : null
-
   useEffect(() => {
     if (!creation) return
 
@@ -385,49 +371,6 @@ export function CreationSheet({
                   </ul>
                 </div>
               )}
-
-              <div className="mt-5 rounded-2xl border border-chocolate/10 bg-rose/18 p-4">
-                <p className="text-xs font-bold tracking-wide text-chocolate">
-                  ¿Para cuántas personas aprox.?{' '}
-                  <span className="font-medium text-chocolate/60">
-                    (opcional)
-                  </span>
-                </p>
-
-                <div
-                  role="group"
-                  aria-label="Cantidad aproximada de personas"
-                  className="mt-2.5 flex flex-wrap gap-2"
-                >
-                  {SERVING_OPTIONS.map((option) => {
-                    const isSelected = selectedServings === option
-
-                    return (
-                      <motion.button
-                        key={option}
-                        type="button"
-                        whileTap={{ scale: 0.95 }}
-                        aria-pressed={isSelected}
-                        onClick={() =>
-                          setSelection((current) =>
-                            current?.creationId === creation.id &&
-                            current.servings === option
-                              ? null
-                              : { creationId: creation.id, servings: option },
-                          )
-                        }
-                        className={`min-h-9 cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chocolate ${
-                          isSelected
-                            ? 'border-chocolate bg-vanilla text-chocolate shadow-[2px_2px_0_0_#2A1610]'
-                            : 'border-chocolate/15 bg-butter text-chocolate/80 hover:border-chocolate/35 hover:bg-white'
-                        }`}
-                      >
-                        {option}
-                      </motion.button>
-                    )
-                  })}
-                </div>
-              </div>
             </div>
 
             <div className="flex shrink-0 items-center gap-2.5 border-t border-chocolate/10 bg-butter/95 px-4 py-3.5 backdrop-blur-xs sm:gap-3 sm:px-6">
@@ -446,11 +389,7 @@ export function CreationSheet({
               </motion.div>
 
               <motion.a
-                href={buildCreationWhatsAppUrl(
-                  brand,
-                  creation,
-                  selectedServings,
-                )}
+                href={buildCreationWhatsAppUrl(brand, creation)}
                 target="_blank"
                 rel="noopener noreferrer"
                 whileTap={{ scale: 0.98 }}

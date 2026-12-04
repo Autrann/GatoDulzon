@@ -13,6 +13,7 @@ export interface RoamingMascotContextValue {
   isJumping: boolean
   jumpCount: number
   registerAnchor: (id: string, element: HTMLElement | null) => void
+  refreshAnchors: () => void
 }
 
 const DEFAULT_ANCHOR_ID = 'hero'
@@ -151,6 +152,32 @@ export function useRoamingMascotController(): RoamingMascotContextValue {
     [commitAnchorChange, getObserver],
   )
 
+  const refreshAnchors = useCallback(() => {
+    const observer = getObserver()
+    observer.disconnect()
+    visibleIdsRef.current.clear()
+
+    for (const [id, el] of anchorsRef.current.entries()) {
+      if (!el.isConnected) {
+        anchorsRef.current.delete(id)
+        continue
+      }
+      observer.observe(el)
+    }
+
+    if (!anchorsRef.current.has(activeAnchorRef.current)) {
+      const fallback =
+        window.scrollY < 48 && anchorsRef.current.has(DEFAULT_ANCHOR_ID)
+          ? DEFAULT_ANCHOR_ID
+          : anchorsRef.current.has(FALLBACK_ANCHOR_ID)
+            ? FALLBACK_ANCHOR_ID
+            : DEFAULT_ANCHOR_ID
+      commitAnchorChange(fallback)
+    }
+
+    scheduleEvaluation()
+  }, [commitAnchorChange, getObserver, scheduleEvaluation])
+
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY < 48 && activeAnchorRef.current !== DEFAULT_ANCHOR_ID) {
@@ -179,8 +206,9 @@ export function useRoamingMascotController(): RoamingMascotContextValue {
       isJumping,
       jumpCount,
       registerAnchor,
+      refreshAnchors,
     }),
-    [activeAnchorId, isJumping, jumpCount, registerAnchor],
+    [activeAnchorId, isJumping, jumpCount, registerAnchor, refreshAnchors],
   )
 }
 
