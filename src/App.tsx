@@ -61,7 +61,7 @@ function App() {
       {/* overflow-x-clip prevents horizontal bleed without breaking descendant position:sticky */}
       <div
         id="top"
-        className="flex min-h-svh flex-col overflow-x-clip bg-butter text-chocolate"
+        className="flex min-h-svh flex-col overflow-x-clip text-chocolate"
       >
         <Header brand={brandConfig} />
 

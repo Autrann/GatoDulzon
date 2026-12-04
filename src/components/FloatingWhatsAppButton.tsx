@@ -40,9 +40,9 @@ export function FloatingWhatsAppButton({ brand }: FloatingWhatsAppButtonProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.85 }}
             transition={{ type: 'spring', stiffness: 360, damping: 24 }}
-            className="pointer-events-none relative z-0 -mb-3.5 mr-1.5"
+            className="pointer-events-none relative z-20 -mb-2.5 mr-1.5"
           >
-            <Mascot pose="asomado" sizeClassName="size-12" />
+            <Mascot pose="asomado" sizeClassName="h-12 w-auto" />
           </motion.div>
         )}
       </AnimatePresence>

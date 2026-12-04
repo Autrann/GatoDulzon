@@ -39,6 +39,11 @@
     margin: 0;
     min-block-size: 100svh;
     background-color: var(--color-butter);
+    background-image:
+      radial-gradient(rgba(255, 179, 198, 0.28) 1.5px, transparent 1.5px),
+      radial-gradient(rgba(255, 224, 102, 0.26) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+    background-position: 0 0, 14px 14px;
     color: var(--color-chocolate);
     font-family: var(--font-sans);
     font-size: 1rem;
