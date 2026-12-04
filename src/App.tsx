@@ -4,6 +4,8 @@ import {
   CategoryFilterBar,
   type FilterValue,
 } from './components/CategoryFilterBar'
+import { CreationSheet } from './components/CreationSheet'
+import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
@@ -17,7 +19,9 @@ import {
 
 function App() {
   const [activeCategory, setActiveCategory] = useState<FilterValue>('all')
-  const [, setSelectedCreation] = useState<Creation | null>(null)
+  const [selectedCreation, setSelectedCreation] = useState<Creation | null>(
+    null,
+  )
 
   const categoryCounts = useMemo<Record<FilterValue, number>>(() => {
     const counts: Record<FilterValue, number> = {
@@ -51,10 +55,6 @@ function App() {
     galleryEl?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  const handleSelectCreation = (creation: Creation) => {
-    setSelectedCreation(creation)
-  }
-
   return (
     <MotionConfig reducedMotion="user">
       {/* overflow-x-clip prevents horizontal bleed without breaking descendant position:sticky */}
@@ -78,12 +78,20 @@ function App() {
             <LookbookGallery
               creations={filteredCreations}
               activeCategoryInfo={activeCategoryInfo}
-              onSelectCreation={handleSelectCreation}
+              onSelectCreation={setSelectedCreation}
             />
           </div>
         </main>
 
         <Footer brand={brandConfig} />
+
+        <FloatingWhatsAppButton brand={brandConfig} />
+
+        <CreationSheet
+          creation={selectedCreation}
+          brand={brandConfig}
+          onClose={() => setSelectedCreation(null)}
+        />
       </div>
     </MotionConfig>
   )
