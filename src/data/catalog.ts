@@ -8,6 +8,7 @@ export interface BrandConfig {
   whatsappNumber: string
   defaultWhatsAppMessage: string
   instagramHandle: string
+  instagramUrl: string
   orderLeadTime: string
   mascotName: string
   mascotAssetPath: string
@@ -46,6 +47,7 @@ export const brandConfig: BrandConfig = {
   defaultWhatsAppMessage:
     '¡Hola El Gato Dulzón! Me gustaría cotizar un postre artesanal.',
   instagramHandle: '@elgatodulzon',
+  instagramUrl: 'https://instagram.com/elgatodulzon',
   orderLeadTime: 'Pedidos con 48 horas de anticipación',
   mascotName: 'Dulzón',
   mascotAssetPath: '/assets/mascot/',

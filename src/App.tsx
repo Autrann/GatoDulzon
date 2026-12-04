@@ -1,40 +1,86 @@
-import { Sparkles } from 'lucide-react'
-import { brandConfig, categories, creations } from './data/catalog'
+import { MotionConfig } from 'framer-motion'
+import { useMemo, useState } from 'react'
+import {
+  CategoryFilterBar,
+  type FilterValue,
+} from './components/CategoryFilterBar'
+import { Footer } from './components/Footer'
+import { Header } from './components/Header'
+import { Hero } from './components/Hero'
+import { LookbookGallery } from './components/LookbookGallery'
+import {
+  brandConfig,
+  categories,
+  creations,
+  type Creation,
+} from './data/catalog'
 
 function App() {
+  const [activeCategory, setActiveCategory] = useState<FilterValue>('all')
+  const [, setSelectedCreation] = useState<Creation | null>(null)
+
+  const categoryCounts = useMemo<Record<FilterValue, number>>(() => {
+    const counts: Record<FilterValue, number> = {
+      all: creations.length,
+      pasteles: 0,
+      panquecitos: 0,
+      gelatinas: 0,
+    }
+
+    for (const item of creations) {
+      counts[item.categoryId] += 1
+    }
+
+    return counts
+  }, [])
+
+  const filteredCreations = useMemo(() => {
+    if (activeCategory === 'all') {
+      return creations
+    }
+    return creations.filter((item) => item.categoryId === activeCategory)
+  }, [activeCategory])
+
+  const activeCategoryInfo = useMemo(
+    () => categories.find((cat) => cat.id === activeCategory),
+    [activeCategory],
+  )
+
+  const handleExploreClick = () => {
+    const galleryEl = document.getElementById('lookbook')
+    galleryEl?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  // Preparado para conectar con el Bottom Sheet en Fase 3
+  const handleSelectCreation = (creation: Creation) => {
+    setSelectedCreation(creation)
+  }
+
   return (
-    <main className="min-h-svh bg-butter text-chocolate px-5 py-12 flex items-center justify-center">
-      <section className="w-full max-w-md rounded-3xl border-2 border-chocolate/15 bg-white/75 p-7 shadow-editorial">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-chocolate/20 bg-vanilla px-3 py-1 text-xs font-bold tracking-wide text-chocolate">
-          <Sparkles className="size-3.5" aria-hidden="true" />
-          Fase 1 · Setup Listo
-        </span>
+    <MotionConfig reducedMotion="user">
+      <div id="top" className="flex min-h-svh flex-col bg-butter text-chocolate">
+        <Header brand={brandConfig} />
 
-        <h1 className="mt-4 font-display text-[clamp(2rem,1.25rem+3.5vw,3rem)] font-extrabold tracking-tight text-chocolate">
-          {brandConfig.name}
-        </h1>
+        <main className="flex-1">
+          <Hero brand={brandConfig} onExploreClick={handleExploreClick} />
 
-        <p className="mt-3 max-w-[60ch] text-base text-chocolate/80">
-          {brandConfig.shortBio}
-        </p>
+          <CategoryFilterBar
+            categories={categories}
+            activeCategory={activeCategory}
+            onChange={setActiveCategory}
+            counts={categoryCounts}
+          />
 
-        <div className="mt-6 flex flex-wrap gap-2">
-          {categories.map((category) => (
-            <span
-              key={category.id}
-              className="rounded-full bg-rose/50 px-3 py-1 text-xs font-semibold text-chocolate"
-            >
-              {category.label}
-            </span>
-          ))}
-        </div>
+          <LookbookGallery
+            creations={filteredCreations}
+            activeCategoryInfo={activeCategoryInfo}
+            onSelectCreation={handleSelectCreation}
+          />
+        </main>
 
-        <p className="mt-6 text-xs font-semibold text-chocolate/65">
-          Catálogo base cargado: {creations.length} creaciones en{' '}
-          {categories.length} categorías.
-        </p>
-      </section>
-    </main>
+        <Footer brand={brandConfig} />
+      </div>
+    </MotionConfig>
   )
 }
 
