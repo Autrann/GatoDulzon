@@ -65,10 +65,10 @@ export function CategoryFilterBar({
   }
 
   return (
-    <div className="sticky top-3 z-30 mx-auto w-fit max-w-[calc(100%-1.5rem)] py-1">
+    <div className="pointer-events-none sticky top-3 z-30 mx-auto my-2 w-full max-w-[calc(100%-1.5rem)] md:max-w-4xl">
       <nav
         aria-label="Filtrar creaciones por categoría"
-        className="rounded-full border border-chocolate/15 bg-butter/90 p-1.5 shadow-[0_14px_32px_-12px_rgba(42,22,16,0.28)] backdrop-blur-md"
+        className="pointer-events-auto mx-auto w-fit max-w-full rounded-full border border-chocolate/15 bg-butter/90 p-1.5 shadow-[0_14px_32px_-12px_rgba(42,22,16,0.28)] backdrop-blur-md"
       >
         <div className="no-scrollbar flex items-center gap-1 overflow-x-auto rounded-full">
           {options.map((option) => {
@@ -81,7 +81,7 @@ export function CategoryFilterBar({
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => handleSelect(option.id)}
-                className={`relative inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chocolate ${
+                className={`relative inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.8125rem] font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chocolate sm:px-3.5 sm:py-2 sm:text-sm ${
                   isActive
                     ? 'text-chocolate'
                     : 'text-chocolate/75 hover:bg-rose/20 hover:text-chocolate'

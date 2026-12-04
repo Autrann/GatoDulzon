@@ -67,18 +67,20 @@ function App() {
         <main className="flex-1">
           <Hero brand={brandConfig} onExploreClick={handleExploreClick} />
 
-          <CategoryFilterBar
-            categories={categories}
-            activeCategory={activeCategory}
-            onChange={setActiveCategory}
-            counts={categoryCounts}
-          />
+          <div className="relative">
+            <CategoryFilterBar
+              categories={categories}
+              activeCategory={activeCategory}
+              onChange={setActiveCategory}
+              counts={categoryCounts}
+            />
 
-          <LookbookGallery
-            creations={filteredCreations}
-            activeCategoryInfo={activeCategoryInfo}
-            onSelectCreation={handleSelectCreation}
-          />
+            <LookbookGallery
+              creations={filteredCreations}
+              activeCategoryInfo={activeCategoryInfo}
+              onSelectCreation={handleSelectCreation}
+            />
+          </div>
         </main>
 
         <Footer brand={brandConfig} />
