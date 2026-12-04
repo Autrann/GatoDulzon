@@ -76,7 +76,7 @@ export function LookbookGallery({
               const mascotDialogue = isStrategicHost
                 ? index % 6 === 3
                   ? 'Toca para ver qué lleva ✨'
-                  : `¡Mira este de ${creation.variationTag}! 🍰`
+                  : `¡Mira este es ${creation.variationTag}! 🍰`
                 : undefined
 
               return (
