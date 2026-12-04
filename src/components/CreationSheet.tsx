@@ -28,7 +28,7 @@ const SHEET_SPRING = {
 function getStickerTone(tag: string): string {
   const normalized = tag.trim().toLowerCase()
   if (
-    normalized === 'personajes' ||
+    normalized === 'temático' ||
     normalized === 'edición especial' ||
     normalized === 'floral'
   ) {

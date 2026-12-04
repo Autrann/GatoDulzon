@@ -99,7 +99,7 @@ export const creations: Creation[] = [
     slug: 'pastel-friends',
     name: 'Pastel Temático Friends',
     categoryId: 'pasteles',
-    variationTag: 'Personajes',
+    variationTag: 'Temático',
     shortDescription:
       'Pastel personalizado inspirado en la serie Friends, con colores vibrantes y detalles icónicos hechos a mano para fans de corazón.',
     highlights: [
@@ -217,7 +217,7 @@ export const creations: Creation[] = [
     slug: 'pastel-yugioh',
     name: 'Pastel de Yu-Gi-Oh!',
     categoryId: 'pasteles',
-    variationTag: 'Personajes',
+    variationTag: 'Temático',
     shortDescription:
       'Pastel temático de Yu-Gi-Oh! con acabados llamativos para celebrar cumpleaños con espíritu de duelista.',
     highlights: [
@@ -263,7 +263,7 @@ export const creations: Creation[] = [
     slug: 'pastel-dragon-ball',
     name: 'Pastel de Dragon Ball',
     categoryId: 'pasteles',
-    variationTag: 'Personajes',
+    variationTag: 'Temático',
     shortDescription:
       'Pastel personalizado inspirado en el universo de Dragon Ball, listo para elevar el ki de cualquier festejo.',
     highlights: [
@@ -335,7 +335,7 @@ export const creations: Creation[] = [
     slug: 'pastel-harry-potter',
     name: 'Pastel de 15 Panquecitos Harry Potter',
     categoryId: 'pasteles',
-    variationTag: 'Personajes',
+    variationTag: 'Temático',
     shortDescription:
       'Pastel mágico armado con 15 panquecitos individuales con temática de Harry Potter, súper práctico para repartir en la fiesta.',
     highlights: [
@@ -358,7 +358,7 @@ export const creations: Creation[] = [
     slug: 'pastel-naruto',
     name: 'Pastel de 15 Panquecitos Naruto',
     categoryId: 'pasteles',
-    variationTag: 'Personajes',
+    variationTag: 'Temático',
     shortDescription:
       'Divertido pastel armado con 15 panquecitos de temática Naruto, práctico de servir y lleno de color para fans del anime.',
     highlights: [
