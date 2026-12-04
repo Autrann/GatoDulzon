@@ -10,6 +10,7 @@ import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { LookbookGallery } from './components/LookbookGallery'
+import { MascotScrollJumper } from './components/MascotScrollJumper'
 import {
   brandConfig,
   categories,
@@ -66,6 +67,8 @@ function App() {
 
         <main className="flex-1">
           <Hero brand={brandConfig} onExploreClick={handleExploreClick} />
+
+          <MascotScrollJumper />
 
           <div className="relative">
             <CategoryFilterBar

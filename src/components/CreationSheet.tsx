@@ -7,6 +7,7 @@ import {
   SERVING_OPTIONS,
   type ServingOption,
 } from '../utils/whatsapp'
+import { Mascot } from './Mascot'
 
 interface CreationSheetProps {
   creation: Creation | null
@@ -213,7 +214,21 @@ export function CreationSheet({
               </div>
             </div>
 
-            <div className="shrink-0 border-t border-chocolate/10 bg-butter/95 px-5 py-4 backdrop-blur-xs sm:px-6">
+            <div className="flex shrink-0 items-center gap-2.5 border-t border-chocolate/10 bg-butter/95 px-4 py-3.5 backdrop-blur-xs sm:gap-3 sm:px-6">
+              <motion.div
+                aria-hidden="true"
+                animate={{ x: [0, 3, 0], rotate: [0, 3, 0] }}
+                transition={{
+                  duration: 1.8,
+                  repeat: Infinity,
+                  repeatDelay: 1.4,
+                  ease: 'easeInOut',
+                }}
+                className="shrink-0"
+              >
+                <Mascot pose="senala" sizeClassName="size-12 sm:size-14" />
+              </motion.div>
+
               <motion.a
                 href={buildCreationWhatsAppUrl(
                   brand,
@@ -223,7 +238,7 @@ export function CreationSheet({
                 target="_blank"
                 rel="noopener noreferrer"
                 whileTap={{ scale: 0.98 }}
-                className="flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full border border-chocolate/85 bg-whatsapp px-5 py-3 text-sm font-extrabold text-chocolate shadow-[0_3px_0_0_#2A1610] transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chocolate sm:text-[0.95rem]"
+                className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-chocolate/85 bg-whatsapp px-4 py-3 text-sm font-extrabold text-chocolate shadow-[0_3px_0_0_#2A1610] transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chocolate sm:px-5 sm:text-[0.95rem]"
               >
                 <MessageCircle className="size-5 shrink-0" aria-hidden="true" />
                 <span>Cotizar este diseño por WhatsApp</span>

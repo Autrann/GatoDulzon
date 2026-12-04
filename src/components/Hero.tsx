@@ -1,5 +1,7 @@
+import { motion } from 'framer-motion'
 import { ArrowDown, Sparkles } from 'lucide-react'
 import type { BrandConfig } from '../data/catalog'
+import { Mascot } from './Mascot'
 
 interface HeroProps {
   brand: BrandConfig
@@ -10,7 +12,7 @@ export function Hero({ brand, onExploreClick }: HeroProps) {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="mx-auto w-full max-w-lg px-4 pt-2 pb-6 sm:px-6 md:max-w-4xl md:pb-8"
+      className="mx-auto w-full max-w-lg px-4 pt-2 pb-4 sm:px-6 md:max-w-4xl md:pb-6"
     >
       <div className="relative overflow-hidden rounded-3xl border border-chocolate/12 bg-rose/30 px-6 py-7 shadow-editorial sm:px-8 sm:py-9 md:grid md:grid-cols-[1.35fr_0.85fr] md:items-center md:gap-8 md:px-10 md:py-11">
         <div
@@ -58,20 +60,34 @@ export function Hero({ brand, onExploreClick }: HeroProps) {
         <div
           id="mascot-slot"
           data-mascot-slot="hero"
-          aria-label={`Espacio reservado para ${brand.mascotName}`}
-          className="relative z-10 mt-6 flex min-h-36 items-center justify-center rounded-2xl border border-dashed border-chocolate/20 bg-butter/70 p-4 text-center backdrop-blur-xs md:mt-0 md:min-h-56"
+          className="relative z-10 mt-6 flex min-h-44 items-center justify-center pt-10 md:mt-0 md:min-h-56 md:pt-8"
         >
-          <div className="flex flex-col items-center gap-1.5 text-chocolate/55">
-            <span className="inline-flex size-11 items-center justify-center rounded-full bg-rose/35 font-display text-lg font-extrabold text-chocolate/70">
-              GD
-            </span>
-            <span className="font-display text-sm font-semibold text-chocolate/70">
-              {brand.mascotName}
-            </span>
-            <span className="text-[0.72rem] font-medium tracking-wide">
-              Ilustración en camino
-            </span>
-          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute size-36 rounded-full bg-butter/80 blur-xl sm:size-44"
+          />
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.84, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+          >
+            <motion.div
+              animate={{ y: [0, -6, 0] }}
+              transition={{
+                duration: 3.4,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+            >
+              <Mascot
+                pose="saludo"
+                interactive
+                priority
+                sizeClassName="size-36 sm:size-44 md:size-48"
+              />
+            </motion.div>
+          </motion.div>
         </div>
       </div>
     </section>

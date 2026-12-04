@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import type { Creation } from '../data/catalog'
+import { Mascot } from './Mascot'
 
 interface CreationCardProps {
   creation: Creation
@@ -40,17 +41,35 @@ export function CreationCard({
       }}
       className={
         isFeatured
-          ? 'col-span-2 aspect-[4/5] md:col-span-2 md:aspect-[4/3]'
-          : 'col-span-1 aspect-square'
+          ? 'relative col-span-2 mt-7 aspect-[4/5] sm:mt-9 md:col-span-2 md:aspect-[4/3]'
+          : 'relative col-span-1 aspect-square'
       }
     >
+      {isFeatured && (
+        <motion.div
+          aria-hidden="true"
+          initial={{ y: 24, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{
+            type: 'spring',
+            stiffness: 320,
+            damping: 24,
+            delay: 0.1,
+          }}
+          className="pointer-events-none absolute -top-10 right-4 z-0 sm:-top-12 sm:right-6"
+        >
+          <Mascot pose="asomado" sizeClassName="size-16 sm:size-20" />
+        </motion.div>
+      )}
+
       <motion.button
         type="button"
         whileTap={{ scale: 0.97 }}
         transition={{ type: 'spring', stiffness: 520, damping: 30 }}
         onClick={() => onSelectCreation(creation)}
         aria-label={`Ver detalles de ${creation.name}`}
-        className="group relative flex size-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border border-chocolate/12 bg-chocolate/5 text-start shadow-editorial transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-chocolate"
+        className="group relative z-10 flex size-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border border-chocolate/12 bg-chocolate/5 text-start shadow-editorial transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-chocolate"
       >
         <img
           src={creation.imageUrl}
