@@ -155,9 +155,10 @@ function CreationCarousel({ creation }: CreationCarouselProps) {
                   src={src}
                   alt={
                     hasMultiple
-                      ? `${creation.imageAlt} (${idx + 1} de ${images.length})`
-                      : creation.imageAlt
+                      ? `${creation.name} (${idx + 1} de ${images.length}) - El Gato Dulzón San Luis Potosí`
+                      : `${creation.name} - El Gato Dulzón San Luis Potosí`
                   }
+                  loading={idx === 0 ? undefined : 'lazy'}
                   draggable={false}
                   decoding="async"
                   onError={() =>

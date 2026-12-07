@@ -59,7 +59,6 @@ export function LookbookGallery({
               key={creation.id}
               creation={creation}
               index={index}
-              isPriority={index === 0}
               mascotAnchorId={
                 isStrategicHost ? `card-${creation.id}` : undefined
               }

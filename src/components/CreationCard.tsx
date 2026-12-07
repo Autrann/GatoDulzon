@@ -7,7 +7,6 @@ import { MascotAnchor } from './MascotAnchor'
 interface CreationCardProps {
   creation: Creation
   index: number
-  isPriority?: boolean
   mascotAnchorId?: string
   mascotDialogue?: string
   onSelectCreation: (creation: Creation) => void
@@ -28,7 +27,6 @@ function getStickerTone(tag: string): string {
 export function CreationCard({
   creation,
   index,
-  isPriority = false,
   mascotAnchorId,
   mascotDialogue,
   onSelectCreation,
@@ -79,9 +77,8 @@ export function CreationCard({
             {coverImage && !imageFailed ? (
               <img
                 src={coverImage}
-                alt={creation.imageAlt}
-                fetchPriority={isPriority ? 'high' : undefined}
-                loading={isPriority ? undefined : 'lazy'}
+                alt={`${creation.name} - El Gato Dulzón San Luis Potosí`}
+                loading="lazy"
                 decoding="async"
                 onError={() => setImageFailed(true)}
                 className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]"
