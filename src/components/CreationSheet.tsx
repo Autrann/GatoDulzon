@@ -353,24 +353,6 @@ export function CreationSheet({
                   </dl>
                 </div>
               )}
-
-              {creation.highlights.length > 0 && (
-                <div className="mt-5">
-                  <h3 className="font-sans text-xs font-bold tracking-wider text-chocolate/65 uppercase">
-                    Qué incluye
-                  </h3>
-                  <ul className="mt-2 flex flex-wrap gap-2">
-                    {creation.highlights.map((highlight) => (
-                      <li
-                        key={highlight}
-                        className="rounded-full border border-chocolate/15 bg-white px-3 py-1 text-xs font-semibold text-chocolate"
-                      >
-                        {highlight}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
             </div>
 
             <div className="flex shrink-0 items-center gap-2.5 border-t border-chocolate/10 bg-butter/95 px-4 py-3.5 backdrop-blur-xs sm:gap-3 sm:px-6">
