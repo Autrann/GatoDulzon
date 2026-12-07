@@ -107,7 +107,7 @@ function CreationCarousel({ creation }: CreationCarouselProps) {
       onPointerDownCapture={(event) => event.stopPropagation()}
       className="relative"
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-chocolate/12 bg-chocolate/5">
+      <div className="relative w-full overflow-hidden rounded-2xl border border-chocolate/12 bg-butter">
         {hasMultiple && (
           <div className="pointer-events-none absolute inset-x-2.5 top-1/2 z-20 flex -translate-y-1/2 items-center justify-between">
             <button
@@ -136,7 +136,7 @@ function CreationCarousel({ creation }: CreationCarouselProps) {
           tabIndex={hasMultiple ? 0 : undefined}
           role={hasMultiple ? 'group' : undefined}
           aria-label={hasMultiple ? 'Galería deslizable de fotos' : undefined}
-          className={`no-scrollbar flex size-full touch-pan-x snap-x snap-mandatory overflow-x-auto overscroll-x-contain ${
+          className={`no-scrollbar flex w-full touch-pan-x snap-x snap-mandatory items-center overflow-x-auto overscroll-x-contain ${
             hasMultiple ? '' : 'overflow-x-hidden'
           }`}
         >
@@ -148,7 +148,7 @@ function CreationCarousel({ creation }: CreationCarouselProps) {
               aria-label={
                 hasMultiple ? `${idx + 1} de ${images.length}` : undefined
               }
-              className="size-full shrink-0 basis-full snap-center"
+              className="flex w-full shrink-0 basis-full snap-center items-center justify-center bg-butter"
             >
               {!failedImages[idx] ? (
                 <img
@@ -163,10 +163,10 @@ function CreationCarousel({ creation }: CreationCarouselProps) {
                   onError={() =>
                     setFailedImages((prev) => ({ ...prev, [idx]: true }))
                   }
-                  className="size-full select-none object-cover"
+                  className="max-h-[55vh] w-full select-none rounded-2xl bg-butter object-contain"
                 />
               ) : (
-                <div className="flex size-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-butter via-rose/20 to-vanilla/30 text-chocolate/55">
+                <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-butter via-rose/20 to-vanilla/30 text-chocolate/55">
                   <CakeSlice className="size-10" aria-hidden="true" />
                   <span className="font-display text-sm font-semibold">
                     Foto muy pronto

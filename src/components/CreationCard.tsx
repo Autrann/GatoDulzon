@@ -33,7 +33,6 @@ export function CreationCard({
   mascotDialogue,
   onSelectCreation,
 }: CreationCardProps) {
-  const isFeatured = creation.featured
   const stickerTone = getStickerTone(creation.variationTag)
   const cardRef = useRef<HTMLElement | null>(null)
   const [imageFailed, setImageFailed] = useState(false)
@@ -54,11 +53,7 @@ export function CreationCard({
         delay: Math.min(index * 0.04, 0.16),
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={
-        isFeatured
-          ? `relative col-span-2 overflow-visible md:col-span-2 ${mascotAnchorId ? 'mt-11 sm:mt-13' : ''}`
-          : `relative col-span-1 overflow-visible ${mascotAnchorId ? 'mt-11 sm:mt-13' : ''}`
-      }
+      className={`relative w-full overflow-visible ${mascotAnchorId ? 'mt-11 sm:mt-13' : ''}`}
     >
       {mascotAnchorId && (
         <MascotAnchor
@@ -67,7 +62,7 @@ export function CreationCard({
           dialogue={mascotDialogue}
           observeRef={cardRef}
           sizeClassName="h-16 w-auto sm:h-20"
-          className="pointer-events-none absolute -top-14 right-5 z-20 sm:-top-[70px] sm:right-6"
+          className="pointer-events-none absolute -top-14 right-3 z-20 sm:-top-[70px] sm:right-5"
         />
       )}
 
@@ -80,11 +75,7 @@ export function CreationCard({
         className="group relative z-10 flex w-full cursor-pointer flex-col rounded-3xl border-2 border-rose/60 bg-white p-2 text-start shadow-[0_5px_0_rgba(255,179,198,0.45)] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-chocolate sm:p-2.5"
       >
         <div className="flex w-full flex-col rounded-[1.25rem] border border-dashed border-rose/45 p-1.5 sm:p-2">
-          <div
-            className={`relative w-full overflow-hidden rounded-2xl bg-butter ${
-              isFeatured ? 'h-48 sm:h-56 md:h-60' : 'aspect-[5/4]'
-            }`}
-          >
+          <div className="relative w-full overflow-hidden rounded-2xl bg-butter">
             {coverImage && !imageFailed ? (
               <img
                 src={coverImage}
@@ -93,10 +84,10 @@ export function CreationCard({
                 loading={isPriority ? undefined : 'lazy'}
                 decoding="async"
                 onError={() => setImageFailed(true)}
-                className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]"
               />
             ) : (
-              <div className="flex size-full flex-col items-center justify-center gap-1.5 bg-gradient-to-br from-butter via-rose/20 to-vanilla/30 p-3 text-chocolate/55">
+              <div className="flex aspect-square w-full flex-col items-center justify-center gap-1.5 bg-gradient-to-br from-butter via-rose/20 to-vanilla/30 p-3 text-chocolate/55">
                 <CakeSlice className="size-8" aria-hidden="true" />
                 <span className="font-display text-xs font-semibold">
                   Foto muy pronto
@@ -109,7 +100,7 @@ export function CreationCard({
               whileInView={{ rotate: [-8, 3, -2], scale: 1 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className={`absolute top-2.5 left-2.5 inline-block rounded-full border border-chocolate/80 px-2.5 py-0.5 text-[0.68rem] font-bold tracking-wide shadow-[2px_2px_0_0_#2A1610] sm:px-3 sm:py-1 sm:text-xs ${stickerTone}`}
+              className={`absolute top-2 left-2 z-20 inline-block rounded-full border border-chocolate/80 px-2.5 py-0.5 text-[0.68rem] font-bold tracking-wide shadow-[2px_2px_0_0_#2A1610] sm:top-2.5 sm:left-2.5 sm:px-3 sm:py-1 sm:text-xs ${stickerTone}`}
             >
               {creation.variationTag}
             </motion.span>
@@ -117,7 +108,7 @@ export function CreationCard({
             {photoCount > 1 && (
               <span
                 aria-label={`${photoCount} fotos disponibles`}
-                className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full border border-chocolate/20 bg-butter/92 px-2 py-0.5 text-[0.68rem] font-bold text-chocolate shadow-xs backdrop-blur-xs"
+                className="absolute right-2 bottom-2 z-20 inline-flex items-center gap-1 rounded-full border border-chocolate/20 bg-butter/92 px-2 py-0.5 text-[0.68rem] font-bold text-chocolate shadow-xs backdrop-blur-xs sm:right-2.5 sm:bottom-2.5"
               >
                 <Images className="size-3" aria-hidden="true" />
                 <span>{photoCount}</span>
@@ -126,13 +117,7 @@ export function CreationCard({
           </div>
 
           <div className="flex flex-col gap-1 px-1.5 pt-2.5 pb-1 sm:px-2 sm:pt-3">
-            <h3
-              className={`font-display font-extrabold text-chocolate ${
-                isFeatured
-                  ? 'text-[clamp(1.08rem,0.95rem+0.8vw,1.35rem)] leading-[1.16]'
-                  : 'text-[clamp(0.88rem,0.8rem+0.45vw,1.02rem)] leading-[1.2]'
-              }`}
-            >
+            <h3 className="font-display text-[clamp(0.9rem,0.82rem+0.48vw,1.08rem)] leading-[1.2] font-extrabold text-chocolate">
               {creation.name}
             </h3>
 
