@@ -47,12 +47,12 @@ export function Hero({ brand, onExploreClick }: HeroProps) {
             id="hero-heading"
             className="mt-3 font-display text-[clamp(1.7rem,1.2rem+2.5vw,2.75rem)] font-extrabold tracking-tight text-chocolate"
           >
-            Postres hechos a mano para celebrar rico.
+            Postres hechos con patitas de amor.
           </h1>
 
           <p className="mt-2 max-w-[44ch] text-sm leading-relaxed text-chocolate/80 sm:text-[0.95rem]">
-            Diseños personalizados bajo pedido, horneados con ingredientes
-            reales y detalles únicos.
+            Ingredientes de la mejor calidad para acompañarte en tus momentos
+            especiales.
           </p>
 
           <div className="mt-4 flex flex-wrap items-center gap-2.5">

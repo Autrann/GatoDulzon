@@ -35,7 +35,6 @@ export interface Creation {
   categoryId: CategoryId
   variationTag: string
   shortDescription: string
-  highlights: string[]
   specs: CreationSpec[]
   featured: boolean
   images: string[]
@@ -43,21 +42,17 @@ export interface Creation {
   servingsHint?: string
 }
 
-const CUSTOMIZABLE_CAKE_BASE = 'Personalizable (vainilla, chocolate o marmoleado)'
-const CUSTOMIZABLE_FROSTING =
-  'Personalizable (3 leches, betún, ganache o chantilly)'
-
 export const brandConfig: BrandConfig = {
   name: 'El Gato Dulzón',
   tagline: 'Repostería artesanal con antojo editorial',
   shortBio:
     'Horneamos sobre pedido pasteles, panquecitos y gelatinas artesanales con ingredientes reales y detalles hechos a mano.',
-  location: 'Ciudad de México',
+  location: 'San Luis Potosí',
   whatsappNumber: '5215500000000',
   defaultWhatsAppMessage:
     '¡Hola El Gato Dulzón! Me gustaría cotizar un postre artesanal.',
-  instagramHandle: '@elgatodulzon',
-  instagramUrl: 'https://instagram.com/elgatodulzon',
+  instagramHandle: '@el_gato_dulzon',
+  instagramUrl: 'https://www.instagram.com/el_gato_dulzon/',
   orderLeadTime: 'Pedidos con 48 horas de anticipación',
   mascotName: 'Dulzón',
   mascotAssetPath: '/assets/mascot/',
@@ -101,20 +96,37 @@ export const creations: Creation[] = [
     categoryId: 'pasteles',
     variationTag: 'Temático',
     shortDescription:
-      'Pastel personalizado inspirado en la serie Friends, con colores vibrantes y detalles icónicos hechos a mano para fans de corazón.',
-    highlights: [
-      'Diseño 100% temático sobre pedido',
-      'Sabor de pan y relleno a elegir',
-      'Ideal para cumpleaños y reuniones',
-    ],
+      'Pastel de chocolate relleno de mermelada de fresa y cubierto con betún de mantequilla, decorado con temática de la serie Friends.',
     specs: [
-      { label: 'Pan / Base', value: CUSTOMIZABLE_CAKE_BASE },
-      { label: 'Cobertura', value: CUSTOMIZABLE_FROSTING },
-      { label: 'Temática', value: 'Friends (personalizable con nombre)' },
+      { label: 'Pan / Base', value: 'Chocolate' },
+      { label: 'Relleno', value: 'Mermelada de fresa' },
+      { label: 'Cobertura', value: 'Betún de mantequilla' },
+      { label: 'Decoración', value: 'Temática serie Friends' },
     ],
     featured: true,
     images: ['/assets/creations/pastel-friends.png'],
     imageAlt: 'Pastel artesanal temático de Friends decorado a mano',
+  },
+  {
+    id: 'pastel-sonic',
+    slug: 'pastel-sonic',
+    name: 'Pastel temático de Sonic',
+    categoryId: 'pasteles',
+    variationTag: 'Temático',
+    shortDescription:
+      'Pastel de chocolate con relleno de Oreo y queso crema, cubierto con betún de mantequilla y decoración temática de Sonic.',
+    specs: [
+      { label: 'Pan', value: 'Chocolate' },
+      { label: 'Relleno', value: 'Oreo y queso crema' },
+      { label: 'Cobertura', value: 'Betún de mantequilla' },
+      { label: 'Decoración', value: 'Temática Sonic' },
+    ],
+    featured: false,
+    images: [
+      '/assets/creations/pastel-sonic1.png',
+      '/assets/creations/pastel-sonic2.png',
+    ],
+    imageAlt: 'Pastel de chocolate decorado con temática de Sonic',
   },
   {
     id: 'panquecitos-halloween',
@@ -123,17 +135,12 @@ export const creations: Creation[] = [
     categoryId: 'panquecitos',
     variationTag: 'Temporada',
     shortDescription:
-      'Surtido festivo de panquecitos de chocolate y vainilla decorados con dulces, gomitas y detalles terroríficamente ricos.',
-    highlights: [
-      'Combinación de chocolate y vainilla',
-      'Decorados con dulces y gomitas',
-      'Perfectos para fiestas y mesas dulces',
-    ],
+      'Panquecitos de vainilla rellenos de mermelada de fresa y pumpkin spice, con cobertura de chantilly, dulces y gomitas de Halloween.',
     specs: [
-      { label: 'Pan / Base', value: 'Pan de chocolate y vainilla' },
-      { label: 'Decoración', value: 'Dulces, gomitas y betún de temporada' },
-      { label: 'Cobertura', value: 'Betún / Chantilly (personalizable)' },
-      { label: 'Presentación', value: 'Por caja (6, 12 o más piezas)' },
+      { label: 'Pan / Base', value: 'Vainilla' },
+      { label: 'Relleno', value: 'Mermelada de fresa y pumpkin spice' },
+      { label: 'Cobertura', value: 'Chantilly' },
+      { label: 'Decoración', value: 'Dulces y gomitas de Halloween' },
     ],
     featured: false,
     images: [
@@ -146,25 +153,20 @@ export const creations: Creation[] = [
   {
     id: 'pastel-gatos',
     slug: 'pastel-gatos',
-    name: 'Pastel de Chocolate Gatos',
+    name: 'Pastel de cumpleaños de gatitos',
     categoryId: 'pasteles',
     variationTag: 'Cumpleaños',
     shortDescription:
-      'Esponjoso pastel de pan de chocolate con adorable temática de gatitos, pensado para consentir a cualquier amante felino.',
-    highlights: [
-      'Pan casero de chocolate',
-      'Decoración adorable de gatitos',
-      'Personalizable en colores y dedicatoria',
-    ],
+      'Pastel de chocolate relleno de chocolates Milky Way, cubierto con betún de mantequilla de chocolate y temática de gatitos.',
     specs: [
-      { label: 'Pan / Base', value: 'Pan de chocolate' },
-      { label: 'Temática', value: 'Gatitos de cumpleaños' },
-      { label: 'Cobertura', value: CUSTOMIZABLE_FROSTING },
-      { label: 'Dedicatoria', value: 'Incluida a tu gusto' },
+      { label: 'Pan / Base', value: 'Chocolate' },
+      { label: 'Relleno', value: 'Chocolates Milky Way' },
+      { label: 'Cobertura', value: 'Betún de mantequilla de chocolate' },
+      { label: 'Decoración', value: 'Temática de gatitos' },
     ],
     featured: false,
     images: ['/assets/creations/pastel-gatos.png'],
-    imageAlt: 'Pastel artesanal de chocolate con temática de gatitos',
+    imageAlt: 'Pastel de chocolate de cumpleaños con temática de gatitos',
   },
   {
     id: 'gelatina-mazapan',
@@ -172,18 +174,10 @@ export const creations: Creation[] = [
     name: 'Gelatina de Mazapán',
     categoryId: 'gelatinas',
     variationTag: 'Clásico',
-    shortDescription:
-      'Suave y cremosa gelatina artesanal elaborada con base de leche y auténtico sabor a mazapán de cacahuate.',
-    highlights: [
-      'Textura extra cremosa de leche',
-      'Auténtico sabor a mazapán',
-      'Ideal para compartir en familia',
-    ],
+    shortDescription: 'Gelatina de mazapán con cobertura de chantilly.',
     specs: [
-      { label: 'Base', value: 'Leche cremosa y mazapán' },
-      { label: 'Sabor', value: 'Mazapán tradicional' },
-      { label: 'Decoración', value: 'Trozos de mazapán (opcional)' },
-      { label: 'Temperatura', value: 'Servir bien fría' },
+      { label: 'Pan / Base', value: 'Gelatina de mazapán' },
+      { label: 'Cobertura', value: 'Chantilly' },
     ],
     featured: false,
     images: ['/assets/creations/gelatina-mazapan.png'],
@@ -196,17 +190,10 @@ export const creations: Creation[] = [
     categoryId: 'gelatinas',
     variationTag: 'Temporada',
     shortDescription:
-      'Creación artesanal festiva con base combinada de leche y agua cristalina, realzada con frescos detalles de uvas.',
-    highlights: [
-      'Base doble de leche y agua',
-      'Relleno y detalle natural de uvas',
-      'Acabado temático hecho a mano',
-    ],
+      'Gelatina temática con sabores de limón, fresa y coco, acompañada de uva natural y fresas naturales.',
     specs: [
-      { label: 'Base', value: 'Leche y agua cristalina' },
-      { label: 'Relleno / Detalle', value: 'Uvas frescas' },
-      { label: 'Temática', value: 'Adelita (fiestas patrias)' },
-      { label: 'Presentación', value: 'Molde familiar' },
+      { label: 'Sabores', value: 'Limón, fresa y coco' },
+      { label: 'Fruta', value: 'Uva natural y fresas naturales' },
     ],
     featured: true,
     images: ['/assets/creations/gelatina-adelita.png'],
@@ -219,17 +206,11 @@ export const creations: Creation[] = [
     categoryId: 'pasteles',
     variationTag: 'Temático',
     shortDescription:
-      'Pastel temático de Yu-Gi-Oh! con acabados llamativos para celebrar cumpleaños con espíritu de duelista.',
-    highlights: [
-      'Diseño personalizado de Yu-Gi-Oh!',
-      'Pan y relleno a elección',
-      'Detalle de nombre y edad incluido',
-    ],
+      'Pastel de tres leches de vainilla con cobertura de chantilly de vainilla y decoración temática de Yu-Gi-Oh!.',
     specs: [
-      { label: 'Pan / Base', value: CUSTOMIZABLE_CAKE_BASE },
-      { label: 'Cobertura', value: CUSTOMIZABLE_FROSTING },
-      { label: 'Temática', value: 'Yu-Gi-Oh!' },
-      { label: 'Personalización', value: 'Colores y dedicatoria a elegir' },
+      { label: 'Pan / Base', value: 'Tres leches de vainilla' },
+      { label: 'Cobertura', value: 'Chantilly de vainilla' },
+      { label: 'Decoración', value: 'Temática Yu-Gi-Oh!' },
     ],
     featured: false,
     images: ['/assets/creations/pastel-yugioh.png'],
@@ -242,17 +223,11 @@ export const creations: Creation[] = [
     categoryId: 'pasteles',
     variationTag: 'Clásico',
     shortDescription:
-      'El favorito clásico de la casa: bizcocho suave acompañado de fruta natural de fresa y durazno con cobertura ligera.',
-    highlights: [
-      'Fruta natural de fresa y durazno',
-      'Opción clásica en 3 leches o chantilly',
-      'Fresco, equilibrado y rendidor',
-    ],
+      'Pastel de tres leches de vainilla relleno de fresa y durazno, cubierto con chantilly de vainilla.',
     specs: [
-      { label: 'Fruta', value: 'Fresa y durazno natural' },
-      { label: 'Cobertura', value: 'Personalizable: 3 leches / chantilly' },
-      { label: 'Pan / Base', value: CUSTOMIZABLE_CAKE_BASE },
-      { label: 'Estilo', value: 'Clásico frutal artesanal' },
+      { label: 'Pan / Base', value: 'Tres leches de vainilla' },
+      { label: 'Relleno', value: 'Fresa y durazno' },
+      { label: 'Cobertura', value: 'Chantilly de vainilla' },
     ],
     featured: true,
     images: ['/assets/creations/pastel-fresas-durazno.jpeg'],
@@ -265,17 +240,11 @@ export const creations: Creation[] = [
     categoryId: 'pasteles',
     variationTag: 'Temático',
     shortDescription:
-      'Pastel personalizado inspirado en el universo de Dragon Ball, listo para elevar el ki de cualquier festejo.',
-    highlights: [
-      'Temática personalizada de Dragon Ball',
-      'Colores intensos y acabado cuidado',
-      'Pan, relleno y cobertura a elegir',
-    ],
+      'Pastel de tres leches de vainilla con cobertura de chantilly y decoración temática de Dragon Ball.',
     specs: [
-      { label: 'Pan / Base', value: CUSTOMIZABLE_CAKE_BASE },
-      { label: 'Cobertura', value: CUSTOMIZABLE_FROSTING },
-      { label: 'Temática', value: 'Dragon Ball' },
-      { label: 'Dedicatoria', value: 'Personalizable con nombre y edad' },
+      { label: 'Pan / Base', value: 'Tres leches de vainilla' },
+      { label: 'Cobertura', value: 'Chantilly' },
+      { label: 'Decoración', value: 'Temática Dragon Ball' },
     ],
     featured: false,
     images: ['/assets/creations/pastel-dragon-ball.png'],
@@ -288,17 +257,11 @@ export const creations: Creation[] = [
     categoryId: 'panquecitos',
     variationTag: 'Floral',
     shortDescription:
-      'Delicados panquecitos artesanales duyados a mano con flores en tonos suaves, ideales para regalar o vestir una mesa.',
-    highlights: [
-      'Flores duyadas a mano en betún',
-      'Paleta floral personalizable',
-      'Miga suave recién horneada',
-    ],
+      'Panquecitos de vainilla cubiertos con betún de mantequilla en diseño floral.',
     specs: [
-      { label: 'Pan / Base', value: CUSTOMIZABLE_CAKE_BASE },
-      { label: 'Cobertura', value: 'Betún / Chantilly en duyado floral' },
-      { label: 'Estilo', value: 'Floral artesanal' },
-      { label: 'Presentación', value: 'Caja de 6, 12 o más panquecitos' },
+      { label: 'Pan / Base', value: 'Vainilla' },
+      { label: 'Cobertura', value: 'Betún de mantequilla' },
+      { label: 'Decoración', value: 'Diseño floral' },
     ],
     featured: false,
     images: [
@@ -310,21 +273,15 @@ export const creations: Creation[] = [
   {
     id: 'pastel-panquecitos-flores',
     slug: 'pastel-panquecitos-flores',
-    name: 'Pastel de 18 Panquecitos de Flores',
+    name: 'Pastel de panquecitos de flores',
     categoryId: 'pasteles',
     variationTag: 'Floral',
     shortDescription:
-      'Arreglo en forma de pastel armado con 18 panquecitos individuales decorados como un ramo floral comestible.',
-    highlights: [
-      'Armado con 18 panquecitos listos para servir',
-      'Sin necesidad de partir con cuchillo',
-      'Duyado floral en tonos a tu elección',
-    ],
+      'Pastel armado con 18 panquecitos de vainilla, cobertura de betún de mantequilla y diseño floral.',
     specs: [
-      { label: 'Presentación', value: '18 panquecitos en forma de pastel' },
-      { label: 'Pan / Base', value: CUSTOMIZABLE_CAKE_BASE },
-      { label: 'Cobertura', value: 'Betún / Chantilly (personalizable)' },
-      { label: 'Estilo', value: 'Ramo floral comestible' },
+      { label: 'Pan / Base', value: 'Vainilla' },
+      { label: 'Cobertura', value: 'Betún de mantequilla' },
+      { label: 'Presentación', value: '18 panquecitos con diseño floral' },
     ],
     featured: true,
     images: ['/assets/creations/pastel-panquecitos-flores.png'],
@@ -333,71 +290,53 @@ export const creations: Creation[] = [
   {
     id: 'pastel-harry-potter',
     slug: 'pastel-harry-potter',
-    name: 'Pastel de 15 Panquecitos Harry Potter',
+    name: 'Pastel de cumpleaños Harry Potter',
     categoryId: 'pasteles',
     variationTag: 'Temático',
     shortDescription:
-      'Pastel mágico armado con 15 panquecitos individuales con temática de Harry Potter, súper práctico para repartir en la fiesta.',
-    highlights: [
-      '15 panquecitos listos para compartir',
-      'Detalles inspirados en Harry Potter',
-      'Sabor de pan y betún a elección',
-    ],
+      'Pastel armado con 15 panquecitos de vainilla y betún de mantequilla, decorado con temática de Harry Potter.',
     specs: [
-      { label: 'Presentación', value: '15 panquecitos' },
-      { label: 'Temática', value: 'Harry Potter' },
-      { label: 'Pan / Base', value: CUSTOMIZABLE_CAKE_BASE },
-      { label: 'Cobertura', value: CUSTOMIZABLE_FROSTING },
+      { label: 'Pan / Base', value: 'Vainilla' },
+      { label: 'Cobertura', value: 'Betún de mantequilla' },
+      { label: 'Presentación', value: '15 panquecitos temática Harry Potter' },
     ],
     featured: false,
     images: ['/assets/creations/pastel-harry-potter.png'],
-    imageAlt: 'Pastel de 15 panquecitos con temática de Harry Potter',
+    imageAlt: 'Pastel de cumpleaños armado con 15 panquecitos temática Harry Potter',
   },
   {
     id: 'pastel-naruto',
     slug: 'pastel-naruto',
-    name: 'Pastel de 15 Panquecitos Naruto',
+    name: 'Pastel de panquecitos de Naruto',
     categoryId: 'pasteles',
     variationTag: 'Temático',
     shortDescription:
-      'Divertido pastel armado con 15 panquecitos de temática Naruto, práctico de servir y lleno de color para fans del anime.',
-    highlights: [
-      '15 panquecitos individuales unidos',
-      'Decoración temática de Naruto',
-      'Ideal para fiestas infantiles y fans',
-    ],
+      'Pastel armado con 15 panquecitos de vainilla, cobertura de betún de mantequilla y temática de Naruto.',
     specs: [
-      { label: 'Presentación', value: '15 panquecitos' },
-      { label: 'Temática', value: 'Naruto' },
-      { label: 'Pan / Base', value: CUSTOMIZABLE_CAKE_BASE },
-      { label: 'Cobertura', value: CUSTOMIZABLE_FROSTING },
+      { label: 'Pan / Base', value: 'Vainilla' },
+      { label: 'Cobertura', value: 'Betún de mantequilla' },
+      { label: 'Presentación', value: '15 panquecitos temática Naruto' },
     ],
     featured: false,
     images: ['/assets/creations/pastel-naruto.png'],
-    imageAlt: 'Pastel de 15 panquecitos con temática de Naruto',
+    imageAlt: 'Pastel armado con 15 panquecitos temática Naruto',
   },
   {
     id: 'pastel-naranja',
     slug: 'pastel-naranja',
-    name: 'Pastel Especial Anaranjado',
+    name: 'Pastel de cumpleaños',
     categoryId: 'pasteles',
     variationTag: 'Especial',
     shortDescription:
-      'Diseño limpio y moderno en tono anaranjado vibrante, perfecto para celebraciones con estética minimalista y alegre.',
-    highlights: [
-      'Diseño minimalista en tono naranja',
-      'Acabado liso y elegante',
-      'Adaptable a cualquier color o mensaje',
-    ],
+      'Pastel de vainilla cubierto con betún de mantequilla y diseño especial en tono naranja.',
     specs: [
-      { label: 'Estilo', value: 'Diseño minimalista en tono naranja' },
-      { label: 'Pan / Base', value: CUSTOMIZABLE_CAKE_BASE },
-      { label: 'Cobertura', value: CUSTOMIZABLE_FROSTING },
-      { label: 'Personalización', value: 'Tono y dedicatoria a elegir' },
+      { label: 'Pan / Base', value: 'Vainilla' },
+      { label: 'Cobertura', value: 'Betún de mantequilla' },
+      { label: 'Decoración', value: 'Diseño especial en tono naranja' },
     ],
     featured: false,
     images: ['/assets/creations/pastel-naranja.png'],
-    imageAlt: 'Pastel artesanal minimalista en tono anaranjado',
+    imageAlt: 'Pastel de cumpleaños de vainilla en tono anaranjado',
   },
   {
     id: 'gelatina-cerebro',
@@ -406,21 +345,14 @@ export const creations: Creation[] = [
     categoryId: 'gelatinas',
     variationTag: 'Temporada',
     shortDescription:
-      'Llamativa gelatina con molde de cerebro y detalle brillante de mermelada roja, la estrella de cualquier mesa de Halloween.',
-    highlights: [
-      'Molde temático de cerebro',
-      'Detalle dulce de mermelada roja',
-      'Súper llamativa para fiestas de Halloween',
-    ],
+      'Gelatina de yogurt con fresas acompañada de salsa de fresas naturales.',
     specs: [
-      { label: 'Detalle', value: 'Mermelada roja artesanal' },
-      { label: 'Base', value: 'Gelatina cremosa (sabor a elegir)' },
-      { label: 'Temática', value: 'Halloween' },
-      { label: 'Presentación', value: 'Pieza completa' },
+      { label: 'Pan / Base', value: 'Gelatina de yogurt con fresas' },
+      { label: 'Detalles', value: 'Salsa de fresas naturales' },
     ],
     featured: false,
     images: ['/assets/creations/gelatina-cerebro.png'],
-    imageAlt: 'Gelatina temática de cerebro para Halloween con mermelada roja',
+    imageAlt: 'Gelatina temática de cerebro para Halloween con salsa de fresas',
   },
 ]
 
