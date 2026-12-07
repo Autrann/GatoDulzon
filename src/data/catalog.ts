@@ -48,7 +48,7 @@ export const brandConfig: BrandConfig = {
   shortBio:
     'Horneamos sobre pedido pasteles, panquecitos y gelatinas artesanales con ingredientes reales y detalles hechos a mano.',
   location: 'San Luis Potosí',
-  whatsappNumber: '5215500000000',
+  whatsappNumber: '524444410077',
   defaultWhatsAppMessage:
     '¡Hola El Gato Dulzón! Me gustaría cotizar un postre artesanal.',
   instagramHandle: '@el_gato_dulzon',
