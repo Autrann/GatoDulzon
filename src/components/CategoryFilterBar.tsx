@@ -76,9 +76,10 @@ export function CategoryFilterBar({
           id="filter-dock"
           pose="asomado"
           dialogue="¡Elige tu antojo! ✨"
+          dialogueAlign="left"
           observeRef={dockRef}
           sizeClassName="h-11 w-auto sm:h-12"
-          className="pointer-events-none absolute -top-9 right-3 z-20 sm:-top-10 sm:right-4"
+          className="pointer-events-none absolute -top-9 right-3 z-30 sm:-top-10 sm:right-4"
         />
 
         <nav

@@ -104,7 +104,7 @@ export function Hero({ brand, onExploreClick }: HeroProps) {
               damping: 22,
               delay: 0.24,
             }}
-            className="relative rounded-2xl border border-chocolate/20 bg-white px-3.5 py-2.5 text-xs leading-snug font-semibold text-chocolate shadow-[0_4px_0_rgba(255,179,198,0.65)] sm:text-[0.8125rem] md:max-w-[17rem] md:text-center"
+            className="relative max-w-[calc(100vw-2rem)] rounded-2xl border border-chocolate/20 bg-white px-3.5 py-2.5 text-xs leading-snug font-semibold text-chocolate shadow-[0_4px_0_rgba(255,179,198,0.65)] sm:text-[0.8125rem] md:max-w-[17rem] md:text-center"
           >
             <span
               aria-hidden="true"

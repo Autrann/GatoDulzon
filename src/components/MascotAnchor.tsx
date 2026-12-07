@@ -7,6 +7,8 @@ import {
 } from '../hooks/useRoamingMascot'
 import { Mascot, type MascotPose } from './Mascot'
 
+export type DialogueAlign = 'left' | 'right' | 'center'
+
 export function RoamingMascotProvider({ children }: { children: ReactNode }) {
   const value = useRoamingMascotController()
 
@@ -21,6 +23,7 @@ interface MascotAnchorProps {
   id: string
   pose: MascotPose
   dialogue?: string
+  dialogueAlign?: DialogueAlign
   sizeClassName?: string
   className?: string
   priority?: boolean
@@ -41,10 +44,23 @@ const DIALOGUE_SPRING = {
   damping: 25,
 }
 
+const BUBBLE_POSITION_CLASSES: Record<DialogueAlign, string> = {
+  left: 'bottom-full right-0 mb-1.5',
+  right: 'bottom-full left-0 mb-1.5',
+  center: 'bottom-full left-1/2 mb-1.5 -translate-x-1/2',
+}
+
+const TAIL_POSITION_CLASSES: Record<DialogueAlign, string> = {
+  left: '-bottom-1 right-4',
+  right: '-bottom-1 left-4',
+  center: '-bottom-1 left-1/2 -translate-x-1/2',
+}
+
 export function MascotAnchor({
   id,
   pose,
   dialogue,
+  dialogueAlign = 'left',
   sizeClassName = 'size-20',
   className = '',
   priority = false,
@@ -82,11 +98,11 @@ export function MascotAnchor({
             key={`${id}-${activeDialogue}`}
             role="status"
             aria-live="polite"
-            initial={{ opacity: 0, scale: 0.84, x: 8 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            exit={{ opacity: 0, scale: 0.88, x: 6 }}
+            initial={{ opacity: 0, scale: 0.84, y: 6 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.88, y: 4 }}
             transition={DIALOGUE_SPRING}
-            className={`pointer-events-none absolute top-1/2 right-full z-30 mr-2 w-max max-w-[145px] -translate-y-1/2 rounded-2xl border px-2.5 py-1.5 text-[11px] leading-tight font-semibold text-chocolate shadow-sm ${
+            className={`pointer-events-none absolute z-30 w-max max-w-[155px] whitespace-normal break-words rounded-2xl border px-2.5 py-1.5 text-[11px] leading-snug font-semibold text-chocolate shadow-sm ${BUBBLE_POSITION_CLASSES[dialogueAlign]} ${
               isSurprise
                 ? 'border-chocolate bg-vanilla'
                 : 'border-chocolate/15 bg-white'
@@ -95,7 +111,7 @@ export function MascotAnchor({
             <span className="relative z-10 block">{activeDialogue}</span>
             <span
               aria-hidden="true"
-              className={`absolute top-1/2 -right-1 size-2 -translate-y-1/2 rotate-45 border-t border-r ${
+              className={`absolute size-2 rotate-45 border-r border-b ${TAIL_POSITION_CLASSES[dialogueAlign]} ${
                 isSurprise
                   ? 'border-chocolate bg-vanilla'
                   : 'border-chocolate/15 bg-white'

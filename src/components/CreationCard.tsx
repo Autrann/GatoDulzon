@@ -2,13 +2,14 @@ import { motion } from 'framer-motion'
 import { ArrowUpRight, CakeSlice, Images } from 'lucide-react'
 import { useRef, useState } from 'react'
 import type { Creation } from '../data/catalog'
-import { MascotAnchor } from './MascotAnchor'
+import { MascotAnchor, type DialogueAlign } from './MascotAnchor'
 
 interface CreationCardProps {
   creation: Creation
   index: number
   mascotAnchorId?: string
   mascotDialogue?: string
+  mascotDialogueAlign?: DialogueAlign
   onSelectCreation: (creation: Creation) => void
 }
 
@@ -29,6 +30,7 @@ export function CreationCard({
   index,
   mascotAnchorId,
   mascotDialogue,
+  mascotDialogueAlign = 'left',
   onSelectCreation,
 }: CreationCardProps) {
   const stickerTone = getStickerTone(creation.variationTag)
@@ -58,9 +60,10 @@ export function CreationCard({
           id={mascotAnchorId}
           pose="asomado"
           dialogue={mascotDialogue}
+          dialogueAlign={mascotDialogueAlign}
           observeRef={cardRef}
           sizeClassName="h-16 w-auto sm:h-20"
-          className="pointer-events-none absolute -top-14 right-3 z-20 sm:-top-[70px] sm:right-5"
+          className="pointer-events-none absolute -top-14 right-3 z-30 sm:-top-[70px] sm:right-5"
         />
       )}
 

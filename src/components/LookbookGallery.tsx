@@ -42,7 +42,10 @@ export function LookbookGallery({
     }
   })
 
-  const renderColumn = (items: IndexedCreation[]) => (
+  const renderColumn = (
+    items: IndexedCreation[],
+    dialogueAlign: 'left' | 'right',
+  ) => (
     <div className="flex min-w-0 flex-1 flex-col gap-4 md:gap-5">
       <AnimatePresence mode="popLayout">
         {items.map(({ creation, index }) => {
@@ -63,6 +66,7 @@ export function LookbookGallery({
                 isStrategicHost ? `card-${creation.id}` : undefined
               }
               mascotDialogue={mascotDialogue}
+              mascotDialogueAlign={dialogueAlign}
               onSelectCreation={onSelectCreation}
             />
           )
@@ -114,8 +118,8 @@ export function LookbookGallery({
 
       {creations.length > 0 ? (
         <div className="flex items-start gap-3.5 md:gap-5">
-          {renderColumn(leftColumn)}
-          {renderColumn(rightColumn)}
+          {renderColumn(leftColumn, 'right')}
+          {renderColumn(rightColumn, 'left')}
         </div>
       ) : (
         <div className="rounded-3xl border-2 border-rose/50 bg-white px-6 py-10 text-center shadow-[0_5px_0_rgba(255,179,198,0.4)]">
